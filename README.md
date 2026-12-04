@@ -24,3 +24,7 @@ Content-Type: application/json
 ```
 
 A validação verifica apenas o formato; não consulta DNS nem confirma a existência da caixa postal. Itens que não sejam texto são retornados como inválidos. Um corpo que não seja um array JSON recebe HTTP `400 Bad Request`.
+
+## Documentação OpenAPI
+
+Com a aplicação em execução, a interface Swagger UI está disponível em [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html). A especificação OpenAPI em JSON pode ser consultada em [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs).

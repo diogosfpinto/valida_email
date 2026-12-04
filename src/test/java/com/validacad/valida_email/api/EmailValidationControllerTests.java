@@ -7,6 +7,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -41,5 +42,18 @@ class EmailValidationControllerTests {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"ana@example.com\"}"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void exposesOpenApiDocumentation() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.info.title").value("Valida E-mail API"))
+                .andExpect(jsonPath("$.paths['/api/emails/validate'].post.summary")
+                        .value("Valida uma lista de endereços de e-mail"))
+                .andExpect(jsonPath("$.paths['/api/emails/validate'].post.responses['200']")
+                        .exists())
+                .andExpect(jsonPath("$.paths['/api/emails/validate'].post.responses['400']")
+                        .exists());
     }
 }

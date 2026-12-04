@@ -13,7 +13,8 @@ public class EmailValidationService {
         this.validator = validator;
     }
 
-    public boolean isValid(Object valueif (!(value instanceof String email) || email.isBlank()) {
+    public boolean isValid(Object value) {
+        if (!(value instanceof String email) || email.isBlank()) {
             return false;
         }
 
